@@ -80,6 +80,10 @@ export TEXMFHOME="$XDG_DATA_HOME/texmf"
 export TEXMFVAR="$XDG_CACHE_HOME/texlive/texmf-var"
 export TEXMFCONFIG="$XDG_CONFIG_HOME/texlive/texmf-config"
 export ELAN_HOME="$XDG_DATA_HOME/elan"
+export PYTHON_HISTORY="$XDG_STATE_HOME/python_history"
+export PYTHONPYCACHEPREFIX="$XDG_CACHE_HOME/python"
+export PYTHONUSERBASE="$XDG_DATA_HOME/python"
+export W3M_DIR="$XDG_STATE_HOME/w3m"
 
 # custom variables called in ~/.config/shell/.aliasrc
 export FREEPLANE_DATA_HOME="$XDG_DATA_HOME/freeplane"
