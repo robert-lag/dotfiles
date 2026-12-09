@@ -38,7 +38,7 @@ end
 
 -- Returns, if a specific client wants to be styled like a floating client (with titlebar, appropriate border, etc.)
 local function wantsFloatingSettings(c)
-    return c.floating or (c.first_tag ~= nil and c.first_tag.layout == awful.layout.suit.floating) and not c.fullscreen
+    return (c.floating or (c.first_tag ~= nil and c.first_tag.layout == awful.layout.suit.floating)) and not c.fullscreen
 end
 
 local function updateBorder(client)
@@ -252,7 +252,7 @@ client.connect_signal("property::floating", function(c)
     if not c.valid then return end
     gears.timer.delayed_call(function()
         if not c.valid then return end
-        setTitlebar(c, c.floating)
+        setTitlebar(c, wantsFloatingSettings(c))
         updateBorder(c)
         updateTagGap(c.first_tag)
 
@@ -274,16 +274,19 @@ end)
 client.connect_signal("property::fullscreen", function(c)
     if not c.valid then return end
 
-    if c.fullscreen then
-        -- Make absolutely sure the titlebar isn't contributing
-        -- to the client's geometry before fullscreen arrangement.
-        setTitlebar(c, false)
-    else
-        -- Restore titlebar according to the normal floating rules.
-        setTitlebar(c, wantsFloatingSettings(c))
-    end
+    -- Make absolutely sure the titlebar isn't contributing
+    -- to the client's geometry before fullscreen arrangement.
+    setTitlebar(c, true)
 
+    updateBorder(c)
     updateTagGap(c.first_tag)
+    c:set_xproperty("_AWESOME_FLOATING", c.floating)
+
+    gears.timer.delayed_call(function()
+        if c.valid then
+            awful.layout.arrange(c.screen)
+        end
+    end)
 end)
 
 -- Listen for screen rotation change {{{2

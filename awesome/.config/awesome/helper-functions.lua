@@ -17,8 +17,8 @@ function hexencode(str)
    return (str:gsub(".", function(char) return string.format("%2x", char:byte()) end))
 end
 
-function show_msg(format, variable)
-    awful.spawn(string.format("notify-send '" .. format .. "'", variable))
+function show_msg(format, ...)
+    awful.spawn(string.format("notify-send '%s'", string.format(format, ...)))
 end
 
 function rtrim(str)

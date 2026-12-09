@@ -113,6 +113,23 @@ awful.rules.rules = {
         end
     },
 
+    -- Always-on-top windows {{{1
+    {
+        rule_any = {
+            role = {
+                "GtkFileChooserDialog", -- Folder/File selection windows
+                "Dialog"                -- For Firefox Save File dialog
+            },
+            class = {
+                "Dragon-drop",          -- Dragon-drop windows
+            }
+        },
+        properties = {
+            ontop = true,
+            floating = true,
+        },
+    },
+
     -- Scratchpads {{{1
     { rule = { instance = "dropdown-general" },
       properties = {
