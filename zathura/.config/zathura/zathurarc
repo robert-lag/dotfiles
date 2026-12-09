@@ -24,9 +24,6 @@ set statusbar-h-padding 12
 set recolor 1
 set recolor-keephue 1
 
-# The first page in dual-page mode should be on the left
-set first-page-column 1:1
-
 set font "monospace bold 9"
 
 ##############################################
