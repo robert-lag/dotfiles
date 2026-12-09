@@ -20,6 +20,8 @@ do
 		readlink -f "$file" | tr -d '\n' | xclip -selection clipboard \
             && notify-send -t 3000 "$(readlink -f "$file") copied to clipboard" & ;;
 	"d")
+        dragon-drop --all --and-exit "$file" 1>/dev/null 2>&1 ;;
+	"D")
 		[ "$(printf "No\\nYes" | dmenu -i -p "Really delete $file?")" = "Yes" ] \
             && rm "$file" \
             && notify-send -t 3000 "$file deleted." ;;
