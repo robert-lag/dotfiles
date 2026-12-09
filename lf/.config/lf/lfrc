@@ -227,6 +227,7 @@ cmd dragon-individual %dragon-drop $fx 1>/dev/null 2>&1
 cmd dragon-cp %dragon-cp
 cmd dragon-mv %dragon-mv 1>/dev/null 2>&1
 cmd dragon-dl %dragon-dl 1>/dev/null 2>&1
+cmd normalize-name %normalize-file-name $fx 1>/dev/null 2>&1
 
 # Create symlink {{{2
 # To create a symlink first copy/cut a file and
@@ -320,6 +321,7 @@ map rr :rename; cmd-end; cmd-delete-home # new rename
 map ri rename               # cursor before extension
 map rI :rename; cmd-home    # cursor at the very beginning
 map rA :rename; cmd-end     # cursor at the very end
+map rn normalize-name
 
 # Image Viewer {{{2
 map ii open-dir-in-image-viewer
